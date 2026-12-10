@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marico AI Telecaller</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1d2330;--muted:#677084;--line:#e3e6ec;--brand:#0b6e4f;--brand-ink:#fff;
+--agent:#eef6f2;--ret:#eef1fb;--warn:#b54708;--warnbg:#fff4e5;--bad:#b42318;--badbg:#fdecea;--ok:#067647;--okbg:#e7f6ec}
+@media (prefers-color-scheme:dark){:root{--bg:#12151b;--panel:#1a1f27;--ink:#e6e9ef;--muted:#9aa3b5;--line:#2b323d;
+--brand:#2fae84;--agent:#16302a;--ret:#1c2540;--warnbg:#3a2a12;--badbg:#3b1a1a;--okbg:#14301f;--warn:#f5b060;--bad:#f08b80;--ok:#5fd39a}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:16px;margin:0}header .sub{color:var(--muted);font-size:12px}
+main{display:grid;grid-template-columns:300px 1fr 360px;gap:12px;padding:12px;height:calc(100vh - 53px)}
+@media (max-width:1100px){main{grid-template-columns:1fr;height:auto}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;min-height:0}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+select,input,button{font:inherit;color:inherit}
+select,input[type=text]{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+button{padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0}
+.list{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.ret{padding:8px;border-bottom:1px solid var(--line);cursor:pointer}.ret:hover{background:var(--bg)}
+.ret.sel{outline:2px solid var(--brand);outline-offset:-2px}
+.ret small{color:var(--muted)}
+.badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.badge.dnc{background:var(--badbg);color:var(--bad);border-color:transparent}
+.badge.today{background:var(--okbg);color:var(--ok);border-color:transparent}
+#chat{flex:1;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;padding:8px 12px;border-radius:12px;white-space:pre-wrap}
+.msg.agent{background:var(--agent);align-self:flex-start;border-top-left-radius:2px}
+.msg.retailer{background:var(--ret);align-self:flex-end;border-top-right-radius:2px}
+.msg .who{font-size:11px;color:var(--muted);display:block}
+.sys{align-self:center;color:var(--muted);font-size:12px}
+.warn{background:var(--warnbg);color:var(--warn);padding:8px;border-radius:8px;font-size:13px}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#mic{width:48px;height:48px;border-radius:50%;font-size:20px}
+#mic.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chip{font-size:12px;padding:4px 8px;border-radius:99px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:4px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right}
+pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:8px;border-radius:8px;margin:0}
+.ev{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.outcome{font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>Marico AI Telecaller</h1><span class="sub">General Trade order-taking agent · prototype on synthetic data</span>
+  <span style="flex:1"></span><span id="engineInfo" class="badge"></span>
+</header>
+<main>
+  <section class="col">
+    <div class="card">
+      <h2>Today's call plan</h2>
+      <input type="text" id="filter" placeholder="Filter by name, city, language, ID">
+      <div class="list" id="retList" style="margin-top:8px"></div>
+      <div class="row">
+        <select id="mode"><option value="auto">Engine: auto</option><option value="llm">Claude (LLM)</option><option value="rule">Offline (rule-based)</option></select>
+      </div>
+      <div class="row"><button class="primary" id="startBtn" disabled>Start call</button><button id="endBtn" disabled>End</button></div>
+      <div id="selInfo" class="ev"></div>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="card" style="flex:1;display:flex;flex-direction:column">
+      <h2>Call</h2>
+      <div id="chat"><div class="sys">Pick a retailer and start the call. Use the mic (Chrome/Edge) or type as the retailer.</div></div>
+    </div>
+    <div class="card">
+      <div class="controls">
+        <button id="mic" title="Speak as the retailer" disabled>🎤</button>
+        <input type="text" id="text" placeholder="Type what the retailer says… (Enter to send)" disabled style="flex:1;min-width:200px">
+        <button id="send" disabled>Send</button>
+      </div>
+      <div class="controls" style="margin-top:8px">
+        <label><input type="checkbox" id="tts" checked> Speak replies</label>
+        <label><input type="checkbox" id="handsfree"> Hands-free</label>
+        <label><input type="checkbox" id="lowconf"> Simulate unclear speech</label>
+        <label>Mic language <select id="micLang" style="width:auto"></select></label>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="card"><h2>Order <span id="outcome" class="outcome"></span></h2><div id="cart" class="ev">—</div></div>
+    <div class="card"><h2>Retailer context</h2><div id="ctx" class="ev">—</div></div>
+    <div class="card"><h2>Records &amp; guardrail log</h2><div id="records"></div><div id="events" class="ev"></div></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let RET=[],sel=null,sid=null,state=null,listening=false,rec=null;
+const LANGS=["hi-IN","en-IN","ta-IN","te-IN","kn-IN","ml-IN","bn-IN","mr-IN","gu-IN","or-IN","as-IN"];
+LANGS.forEach(l=>{const o=document.createElement('option');o.value=o.textContent=l;$('micLang').appendChild(o)});
+const CHIPS=["Haan bataiye","Parachute ka stock thoda kam hai","500 ml ke 15 aur 200 ml ke 10 de dijiye","Saffola Gold 10 litre bhej dena",
+"Aap hi suggest kar do","nahi nahi, 15 kar do","2 box bhej do","pichhli baar se thoda zyada","Parachute chhota bottle 5",
+"Can we speak in English?","thoda discount do na","Pichhla order galat quantity mein aaya tha","Abhi busy hoon, 5 baje ke baad call karna",
+"Mujhe sales representative se baat karni hai","Stock full hai, Dabur ka offer chal raha hai","Dobara call mat karna",
+"Nahi, yeh woh dukaan nahi hai","bas itna hi","Haan, confirm kar dijiye"];
+CHIPS.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>{if(sid)send(c)};$('chips').appendChild(b)});
+
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});return r.json()}
+async function load(){const d=await api('/api/retailers');RET=d.retailers;
+  $('engineInfo').textContent=d.llm_available?'Claude credentials found':'No Claude credentials · offline engine';renderList()}
+function renderList(){const f=$('filter').value.toLowerCase();$('retList').innerHTML='';
+  RET.filter(r=>!f||JSON.stringify(r).toLowerCase().includes(f)).forEach(r=>{const d=document.createElement('div');
+  d.className='ret'+(sel&&sel.retailer_id===r.retailer_id?' sel':'');
+  const badge=r.do_not_call?'<span class="badge dnc">DO NOT CALL</span>':r.decision==='CALL TODAY'?'<span class="badge today">call today</span>':'<span class="badge">SKU due</span>';
+  d.innerHTML=`<b>${r.retailer_id}</b> ${esc(r.name)} ${badge}<br><small>${esc(r.city)} · ${r.language} · ${r.distributor_id} · window ${r.call_window} · prio ${r.priority} · exp ₹${r.expected_order_value.toLocaleString('en-IN')}</small>`;
+  d.onclick=()=>{sel=r;$('startBtn').disabled=!!sid;$('micLang').value=r.speech_lang;
+    $('selInfo').textContent=`${r.name}: ${r.outlet_type}, ${r.segment} segment, due ratio ${r.due_ratio}`;renderList()};
+  $('retList').appendChild(d)})}
+$('filter').oninput=renderList;
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function add(who,text,extra=''){const d=document.createElement('div');d.className='msg '+who;
+  d.innerHTML=`<span class="who">${who==='agent'?'AI agent':'Retailer'}${extra}</span>${esc(text)}`;$('chat').appendChild(d);d.scrollIntoView({block:'end'})}
+function sys(t,cls='sys'){const d=document.createElement('div');d.className=cls;d.textContent=t;$('chat').appendChild(d);d.scrollIntoView({block:'end'})}
+
+$('startBtn').onclick=async()=>{if(!sel)return;$('chat').innerHTML='';
+  const d=await api('/api/start',{retailer_id:sel.retailer_id,mode:$('mode').value});
+  if(d.blocked){sys('⛔ '+d.message,'warn');return}
+  if(d.error){sys(d.error,'warn');return}
+  sid=d.session_id;if(d.warning)sys(d.warning,'warn');sys(`Calling ${sel.name} · engine: ${d.engine}`);
+  setLive(true);add('agent',d.reply);render(d.state);speak(d.speech)};
+$('endBtn').onclick=async()=>{if(!sid)return;const d=await api('/api/end',{session_id:sid});if(d.state)render(d.state);finish()};
+function setLive(on){['mic','text','send','endBtn'].forEach(i=>$(i).disabled=!on);$('startBtn').disabled=on||!sel}
+function finish(){sid=null;setLive(false);sys('Call ended');stopRec();load()}
+
+async function send(text,conf){text=(text||'').trim();if(!text||!sid)return;
+  if(conf===undefined)conf=$('lowconf').checked?0.4:1.0;
+  add('retailer',text,conf<0.6?` · ASR confidence ${conf.toFixed(2)}`:'');$('text').value='';
+  const d=await api('/api/turn',{session_id:sid,text,confidence:conf});
+  if(d.error){sys(d.error,'warn');return}
+  add('agent',d.reply);render(d.state);speak(d.speech,()=>{if(d.state.ended)finish();else if($('handsfree').checked)startRec()});
+  if(d.state.ended&&!$('tts').checked)finish()}
+$('send').onclick=()=>send($('text').value);$('text').onkeydown=e=>{if(e.key==='Enter')send($('text').value)};
+
+function render(s){state=s;$('outcome').textContent=s.outcome!=='IN_PROGRESS'?'· '+s.outcome:'';
+  if(s.lang){const want=s.lang==='en'?'en-IN':(sel&&['Hindi','Marathi','Gujarati'].includes(sel.language)?'hi-IN':$('micLang').value);
+    if(s.lang==='en'||s.lang==='hi')$('micLang').value=s.lang==='en'?'en-IN':want}
+  const cart=s.order?s.order.lines:s.cart;
+  $('cart').innerHTML=cart.length?`<table><tr><th>SKU</th><th>Item</th><th class=n>Qty</th><th class=n>₹/unit</th><th class=n>₹</th></tr>${cart.map(l=>`<tr><td>${l.sku_id}</td><td>${esc(l.item)}</td><td class=n>${l.qty}</td><td class=n>${l.unit_price}</td><td class=n>${l.value.toLocaleString('en-IN')}</td></tr>`).join('')}<tr><td></td><td><b>Total</b></td><td></td><td></td><td class=n><b>${(s.order?s.order.order_value:s.cart_value).toLocaleString('en-IN')}</b></td></tr></table>`
+    +(s.order?`<p class="ev">Structured order (OMS payload):</p><pre>${esc(JSON.stringify(s.order,null,2))}</pre>`:''):'Empty';
+  const c=s.context;let h=`<b>${esc(c.store_name)}</b> · ${c.retailer_id} · ${c.distributor_id} · ${c.preferred_language}<br>identity verified: ${c.identity_verified}`;
+  if(c.purchase_history){h+=`<br>cycle ${c.order_cycle_days}d · typical ₹${c.typical_order_value_inr} · brands: ${c.preferred_brands.join(', ')}
+   <table><tr><th>Item</th><th class=n>Last</th><th class=n>Days</th><th class=n>Stock</th></tr>${c.purchase_history.map(p=>`<tr><td>${esc(p.item)}</td><td class=n>${p.last_qty}</td><td class=n>${p.days_since_last_order}</td><td class=n style="color:${p.distributor_stock?'inherit':'var(--bad)'}">${p.distributor_stock}</td></tr>`).join('')}</table>`}
+  else h+='<br><i>Purchase history hidden until identity is verified.</i>';$('ctx').innerHTML=h;
+  const rec=[];if(s.callbacks.length)rec.push('Callbacks: '+JSON.stringify(s.callbacks));if(s.escalations.length)rec.push('Escalations: '+JSON.stringify(s.escalations));
+  if(s.complaints.length)rec.push('Complaints: '+JSON.stringify(s.complaints));if(s.insights.length)rec.push('Insights: '+JSON.stringify(s.insights));
+  if(s.do_not_call)rec.push('DO-NOT-CALL recorded');
+  $('records').innerHTML=rec.map(r=>`<pre style="margin-bottom:6px">${esc(r)}</pre>`).join('');
+  $('events').innerHTML=s.events.map(e=>`<div>• ${esc(e)}</div>`).join('')}
+
+// ---- speech
+function speak(segs,done){if(!$('tts').checked||!window.speechSynthesis||!segs||!segs.length){done&&done();return}
+  speechSynthesis.cancel();const voices=speechSynthesis.getVoices();let i=0;
+  const next=()=>{if(i>=segs.length){done&&done();return}const s=segs[i++];const u=new SpeechSynthesisUtterance(s.text);u.lang=s.lang;
+    const v=voices.find(v=>v.lang===s.lang)||voices.find(v=>v.lang.startsWith(s.lang.slice(0,2)));if(v)u.voice=v;u.rate=1.02;u.onend=next;u.onerror=next;speechSynthesis.speak(u)};next()}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function startRec(){if(!SR){sys('Speech recognition not supported in this browser - type instead.','warn');return}
+  if(listening)return;rec=new SR();rec.lang=$('micLang').value;rec.interimResults=false;rec.maxAlternatives=1;
+  rec.onresult=e=>{const r=e.results[0][0];let conf=r.confidence||0.9;if($('lowconf').checked)conf=Math.min(conf,0.4);send(r.transcript,conf)};
+  rec.onend=()=>{listening=false;$('mic').classList.remove('on')};rec.onerror=e=>{sys('Mic: '+e.error,'warn')};
+  listening=true;$('mic').classList.add('on');rec.start()}
+function stopRec(){if(rec&&listening)rec.stop()}
+$('mic').onclick=()=>listening?stopRec():startRec();
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{};
+load();
+</script>
+</body>
+</html>

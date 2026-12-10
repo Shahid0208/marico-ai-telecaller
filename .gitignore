@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+outputs/*.jsonl
+outputs/orders.csv
+.env
+Marico_Candidate_Challenge*.docx

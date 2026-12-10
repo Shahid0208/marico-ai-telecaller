@@ -1,0 +1,2 @@
+openpyxl>=3.1
+anthropic>=2.19   # optional: only needed for Claude (LLM) mode

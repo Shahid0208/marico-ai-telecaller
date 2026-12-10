@@ -1,0 +1,101 @@
+retailer_id,name,city,language,distributor_id,call_window,days_since_last_order,frequency_days,due_ratio,due_skus,expected_order_value,cross_sell,priority,decision
+R011,Ganesh Traders,Coimbatore,Tamil,D002,17:00-19:00,11,5,1.57,8,15600,Parachute 200 ml to 500 ml trade-up,89.4,CALL TODAY
+R074,Ganesh Provision Store,Vijayawada,Telugu,D008,17:00-19:00,14,7,2.0,10,25852,Parachute 200 ml to 500 ml trade-up,88.6,CALL TODAY
+R062,Ganesh Provision Store,Lucknow,Hindi,D007,17:00-19:00,10,6,1.43,9,9316,Parachute 200 ml to 500 ml trade-up,88.4,CALL TODAY
+R014,Kumar Stores,Vijayawada,Telugu,D002,12:00-14:00,9,7,1.29,9,18948,Saffola Gold replenishment,85.7,CALL TODAY
+R080,Krishna Provision Store,Guwahati,Assamese,D008,15:00-17:00,16,5,2.29,10,9152,No clear opportunity,77.8,CALL TODAY
+R031,Mohammed Kirana Store,Coimbatore,Tamil,D004,12:00-14:00,12,9,1.33,7,15312,Parachute 200 ml to 500 ml trade-up,75.7,CALL TODAY
+R032,New Bharat Traders,Madurai,Tamil,D004,17:00-19:00,10,9,1.11,10,12048,Saffola Oats cross-sell,74.3,CALL TODAY
+R057,Royal General Store,Kolkata,Bengali,D006,12:00-14:00,18,12,1.5,9,4396,Saffola Oats cross-sell,73.7,CALL TODAY
+R069,City Kirana Store,Nagpur,Marathi,D007,10:00-12:00,9,4,1.29,9,15784,Parachute 200 ml to 500 ml trade-up,73.7,CALL TODAY
+R027,Gupta Stores,Mumbai,Hindi,D003,10:00-12:00,14,11,1.27,10,25500,Livon / Set Wet personal care cross-sell,73.6,CALL TODAY
+R042,Balaji Provisions,Lucknow,Hindi,D005,17:00-19:00,12,9,1.33,8,12924,Saffola Gold replenishment,72.8,CALL TODAY
+R036,National Stores,Kochi,Malayalam,D004,12:00-14:00,8,10,0.8,8,21816,Saffola Gold replenishment,71.9,CALL TODAY
+R043,Sai Kirana Store,Delhi,Hindi,D005,12:00-14:00,8,5,1.14,7,10096,Parachute 200 ml to 500 ml trade-up,70.8,CALL TODAY
+R038,Friends Kirana Store,Bhubaneswar,Odia,D004,12:00-14:00,9,11,0.82,8,7772,Saffola Gold replenishment,69.6,CALL TODAY
+R048,Kumar Traders,Pune,Marathi,D005,12:00-14:00,11,7,1.57,7,8680,No clear opportunity,69.0,CALL TODAY
+R055,Mahalaxmi Mart,Bengaluru,Kannada,D006,17:00-19:00,11,11,1.0,10,19320,Saffola Oats cross-sell,68.1,CALL TODAY
+R033,Modern General Store,Hyderabad,Telugu,D004,12:00-14:00,7,4,1.0,8,8856,Parachute 200 ml to 500 ml trade-up,67.1,CALL TODAY
+R084,A1 Kirana Store,Indore,Hindi,D009,17:00-19:00,20,15,1.33,10,9804,Livon / Set Wet personal care cross-sell,65.7,CALL TODAY
+R039,Anand Stores,Patna,Hindi,D004,12:00-14:00,11,11,1.0,10,12688,Saffola Gold replenishment,64.6,CALL TODAY
+R092,Anand Traders,Madurai,Tamil,D010,17:00-19:00,13,12,1.08,10,4748,Livon / Set Wet personal care cross-sell,62.8,CALL TODAY
+R066,Mahalaxmi Provision Store,Surat,Gujarati,D007,12:00-14:00,14,16,0.88,9,7640,Saffola Gold replenishment,61.8,CALL TODAY
+R091,Friends Traders,Coimbatore,Tamil,D010,10:00-12:00,12,13,0.92,10,5452,Livon / Set Wet personal care cross-sell,61.2,CALL TODAY
+R030,Krishna Super Store,Chennai,Tamil,D003,17:00-19:00,10,11,0.91,10,8040,Saffola Oats cross-sell,61.1,CALL TODAY
+R065,Balaji Daily Needs,Ahmedabad,Gujarati,D007,15:00-17:00,9,11,0.82,9,5016,Livon / Set Wet personal care cross-sell,60.8,CALL TODAY
+R034,Mahalaxmi Mart,Vijayawada,Telugu,D004,12:00-14:00,13,13,1.0,7,7312,Parachute 200 ml to 500 ml trade-up,60.5,CALL TODAY
+R004,Anand Traders,Indore,Hindi,D001,15:00-17:00,12,13,0.92,10,5208,Livon / Set Wet personal care cross-sell,59.8,CALL TODAY
+R029,A1 Mart,Nagpur,Marathi,D003,17:00-19:00,12,11,1.09,10,10128,Livon / Set Wet personal care cross-sell,59.8,CALL TODAY
+R013,Anand Daily Needs,Hyderabad,Telugu,D002,15:00-17:00,11,15,0.73,7,19380,Livon / Set Wet personal care cross-sell,59.3,CALL - SKU-level replenishment due
+R064,Mahalaxmi Agency,Indore,Hindi,D007,10:00-12:00,14,15,0.93,9,7460,Saffola Gold replenishment,59.3,CALL TODAY
+R094,Mohammed Provision Store,Vijayawada,Telugu,D010,17:00-19:00,14,18,0.78,9,16056,Parachute 200 ml to 500 ml trade-up,57.4,CALL - SKU-level replenishment due
+R019,Om General Store,Patna,Hindi,D002,17:00-19:00,9,12,0.75,7,5240,Saffola Gold replenishment,57.2,CALL - SKU-level replenishment due
+R005,Mahalaxmi Daily Needs,Ahmedabad,Gujarati,D001,17:00-19:00,10,13,0.77,9,9440,Saffola Gold replenishment,56.2,CALL - SKU-level replenishment due
+R100,Sri Lakshmi Stores,Guwahati,Assamese,D010,17:00-19:00,9,11,0.82,10,15740,Parachute 200 ml to 500 ml trade-up,56.2,CALL TODAY
+R024,Balaji Mart,Indore,Hindi,D003,12:00-14:00,8,13,0.62,9,11096,Livon / Set Wet personal care cross-sell,55.8,CALL - SKU-level replenishment due
+R097,Sharma Kirana Store,Kolkata,Bengali,D010,17:00-19:00,7,12,0.58,8,10760,Livon / Set Wet personal care cross-sell,55.5,CALL - SKU-level replenishment due
+R096,Krishna Super Store,Kochi,Malayalam,D010,17:00-19:00,9,13,0.69,9,5076,Livon / Set Wet personal care cross-sell,54.7,CALL - SKU-level replenishment due
+R021,Friends General Store,Jaipur,Hindi,D003,10:00-12:00,8,15,0.53,7,8692,Saffola Oats cross-sell,54.5,CALL - SKU-level replenishment due
+R046,Balaji Stores,Surat,Gujarati,D005,17:00-19:00,9,17,0.53,8,9536,Saffola Gold replenishment,54.1,CALL - SKU-level replenishment due
+R040,Anand Provisions,Guwahati,Assamese,D004,17:00-19:00,8,15,0.53,6,5464,Saffola Gold replenishment,54.0,CALL - SKU-level replenishment due
+R087,Mahalaxmi Kirana Store,Mumbai,Hindi,D009,15:00-17:00,11,17,0.65,6,9240,Parachute 200 ml to 500 ml trade-up,53.8,CALL - SKU-level replenishment due
+R017,Ganesh Mart,Kolkata,Bengali,D002,15:00-17:00,9,12,0.75,9,6528,Livon / Set Wet personal care cross-sell,53.7,CALL - SKU-level replenishment due
+R041,Ganesh Provision Store,Jaipur,Hindi,D005,12:00-14:00,7,16,0.44,5,4556,Parachute 200 ml to 500 ml trade-up,53.2,CALL - SKU-level replenishment due
+R075,Krishna General Store,Bengaluru,Kannada,D008,15:00-17:00,10,14,0.71,9,7220,Parachute 200 ml to 500 ml trade-up,53.2,CALL - SKU-level replenishment due
+R067,Anand Stores,Mumbai,Hindi,D007,15:00-17:00,9,13,0.69,8,12980,Saffola Gold replenishment,52.3,CALL - SKU-level replenishment due
+R093,Om Provisions,Hyderabad,Telugu,D010,15:00-17:00,8,17,0.47,9,7800,Parachute 200 ml to 500 ml trade-up,51.3,CALL - SKU-level replenishment due
+R060,Patel Daily Needs,Guwahati,Assamese,D006,17:00-19:00,7,12,0.58,8,7132,Livon / Set Wet personal care cross-sell,50.6,CALL - SKU-level replenishment due
+R081,Om Daily Needs,Jaipur,Hindi,D009,12:00-14:00,8,17,0.47,6,4872,Parachute 200 ml to 500 ml trade-up,50.5,CALL - SKU-level replenishment due
+R098,Anand Daily Needs,Bhubaneswar,Odia,D010,10:00-12:00,8,15,0.53,9,3748,Livon / Set Wet personal care cross-sell,50.2,CALL - SKU-level replenishment due
+R003,Friends Provisions,Delhi,Hindi,D001,15:00-17:00,7,12,0.58,9,6344,Livon / Set Wet personal care cross-sell,49.9,CALL - SKU-level replenishment due
+R049,Sri Lakshmi Kirana Store,Nagpur,Marathi,D005,12:00-14:00,7,17,0.41,7,8396,Parachute 200 ml to 500 ml trade-up,49.8,CALL - SKU-level replenishment due
+R050,Gupta Traders,Chennai,Tamil,D005,17:00-19:00,19,15,1.27,9,4856,No clear opportunity,48.6,CALL TODAY
+R072,Friends Super Store,Madurai,Tamil,D008,17:00-19:00,17,26,0.65,8,3748,Saffola Gold replenishment,48.3,CALL - SKU-level replenishment due
+R051,Sai Agency,Coimbatore,Tamil,D006,17:00-19:00,17,27,0.63,7,6168,Livon / Set Wet personal care cross-sell,47.7,CALL - SKU-level replenishment due
+R063,Mahalaxmi Mart,Delhi,Hindi,D007,17:00-19:00,7,18,0.39,8,16260,Saffola Oats cross-sell,47.5,CALL - SKU-level replenishment due
+R083,Patel General Store,Delhi,Hindi,D009,17:00-19:00,9,12,0.75,8,6044,No clear opportunity,45.0,CALL - SKU-level replenishment due
+R079,Om Provision Store,Patna,Hindi,D008,15:00-17:00,10,26,0.38,6,8044,Saffola Gold replenishment,44.8,CALL - SKU-level replenishment due
+R099,Modern Daily Needs,Patna,Hindi,D010,12:00-14:00,13,28,0.46,6,2124,Saffola Oats cross-sell,44.8,CALL - SKU-level replenishment due
+R068,Sharma Kirana Store,Pune,Marathi,D007,12:00-14:00,9,25,0.36,6,11488,Livon / Set Wet personal care cross-sell,44.3,CALL - SKU-level replenishment due
+R047,Royal General Store,Mumbai,Hindi,D005,15:00-17:00,13,18,0.72,6,5040,No clear opportunity,44.1,CALL - SKU-level replenishment due
+R088,National Provisions,Pune,Marathi,D009,17:00-19:00,9,25,0.36,6,5000,Parachute 200 ml to 500 ml trade-up,43.8,CALL - SKU-level replenishment due
+R020,National Agency,Guwahati,Assamese,D002,10:00-12:00,10,31,0.32,4,2008,Parachute 200 ml to 500 ml trade-up,42.7,CALL - SKU-level replenishment due
+R018,Sri Lakshmi Agency,Bhubaneswar,Odia,D002,12:00-14:00,8,22,0.36,5,3296,Saffola Gold replenishment,42.5,CALL - SKU-level replenishment due
+R022,National Stores,Lucknow,Hindi,D003,12:00-14:00,16,31,0.52,7,6700,Parachute 200 ml to 500 ml trade-up,42.4,CALL - SKU-level replenishment due
+R006,Balaji Traders,Surat,Gujarati,D001,17:00-19:00,10,25,0.4,6,2928,Saffola Gold replenishment,42.0,CALL - SKU-level replenishment due
+R023,Patel Agency,Delhi,Hindi,D003,12:00-14:00,8,25,0.32,6,8860,Parachute 200 ml to 500 ml trade-up,41.9,CALL - SKU-level replenishment due
+R053,City Traders,Hyderabad,Telugu,D006,17:00-19:00,8,26,0.31,6,5572,Saffola Gold replenishment,41.9,CALL - SKU-level replenishment due
+R086,Sri Lakshmi Provisions,Surat,Gujarati,D009,12:00-14:00,10,32,0.31,4,3572,Saffola Oats cross-sell,41.5,CALL - SKU-level replenishment due
+R016,Sri Lakshmi Provision Store,Kochi,Malayalam,D002,17:00-19:00,8,23,0.35,6,4256,Livon / Set Wet personal care cross-sell,41.2,CALL - SKU-level replenishment due
+R009,Om Daily Needs,Nagpur,Marathi,D001,17:00-19:00,10,17,0.59,9,8684,No clear opportunity,41.1,CALL - SKU-level replenishment due
+R010,Patel Provisions,Chennai,Tamil,D001,15:00-17:00,10,24,0.42,5,6196,Saffola Oats cross-sell,41.1,CALL - SKU-level replenishment due
+R028,A1 Stores,Pune,Marathi,D003,15:00-17:00,14,16,0.88,10,5636,No clear opportunity,41.1,CALL TODAY
+R078,A1 General Store,Bhubaneswar,Odia,D008,10:00-12:00,10,13,0.77,9,8460,No clear opportunity,41.1,CALL - SKU-level replenishment due
+R012,Gupta Stores,Madurai,Tamil,D002,17:00-19:00,8,28,0.29,7,11176,Saffola Oats cross-sell,41.0,CALL - SKU-level replenishment due
+R052,New Bharat Mart,Madurai,Tamil,D006,12:00-14:00,11,27,0.41,7,3160,Saffola Gold replenishment,40.2,CALL - SKU-level replenishment due
+R085,New Bharat Provisions,Ahmedabad,Gujarati,D009,17:00-19:00,11,29,0.38,4,2388,Saffola Oats cross-sell,40.2,CALL - SKU-level replenishment due
+R070,Om Provisions,Chennai,Tamil,D007,15:00-17:00,8,30,0.27,3,3580,Saffola Gold replenishment,40.1,CALL - SKU-level replenishment due
+R061,Krishna Daily Needs,Jaipur,Hindi,D007,12:00-14:00,11,17,0.65,8,8420,No clear opportunity,39.9,CALL - SKU-level replenishment due
+R045,Sri Lakshmi Provision Store,Ahmedabad,Gujarati,D005,17:00-19:00,8,29,0.28,5,1976,Parachute 200 ml to 500 ml trade-up,39.7,CALL - SKU-level replenishment due
+R015,Ganesh Daily Needs,Bengaluru,Kannada,D002,10:00-12:00,10,32,0.31,4,6720,Saffola Gold replenishment,39.5,CALL - SKU-level replenishment due
+R054,City Stores,Vijayawada,Telugu,D006,12:00-14:00,7,32,0.22,2,1288,Saffola Oats cross-sell,39.5,CALL - SKU-level replenishment due
+R008,Patel General Store,Pune,Marathi,D001,17:00-19:00,8,11,0.73,9,7432,No clear opportunity,39.4,CALL - SKU-level replenishment due
+R035,Om Traders,Bengaluru,Kannada,D004,17:00-19:00,11,17,0.65,7,16872,No clear opportunity,39.1,CALL - SKU-level replenishment due
+R056,Ganesh Agency,Kochi,Malayalam,D006,10:00-12:00,7,26,0.27,8,4840,Parachute 200 ml to 500 ml trade-up,39.1,CALL - SKU-level replenishment due
+R007,Ganesh Kirana Store,Mumbai,Hindi,D001,10:00-12:00,7,27,0.26,5,2040,Saffola Gold replenishment,38.8,CALL - SKU-level replenishment due
+R071,A1 Super Store,Coimbatore,Tamil,D008,12:00-14:00,8,26,0.31,3,1028,Parachute 200 ml to 500 ml trade-up,38.8,CALL - SKU-level replenishment due
+R089,Sai Kirana Store,Nagpur,Marathi,D009,17:00-19:00,8,18,0.44,5,4088,No clear opportunity,38.7,CALL - SKU-level replenishment due
+R058,Friends Kirana Store,Bhubaneswar,Odia,D006,15:00-17:00,10,15,0.67,8,13904,No clear opportunity,37.7,CALL - SKU-level replenishment due
+R095,Balaji Traders,Bengaluru,Kannada,D010,12:00-14:00,9,17,0.53,7,7352,No clear opportunity,36.0,CALL - SKU-level replenishment due
+R026,Mohammed General Store,Surat,Gujarati,D003,15:00-17:00,11,18,0.61,9,16192,No clear opportunity,35.8,CALL - SKU-level replenishment due
+R002,Modern Kirana Store,Lucknow,Hindi,D001,17:00-19:00,16,27,0.59,8,3556,No clear opportunity,32.9,CALL - SKU-level replenishment due
+R037,Gupta General Store,Kolkata,Bengali,D004,17:00-19:00,17,28,0.61,6,4060,No clear opportunity,31.8,CALL - SKU-level replenishment due
+R073,City Traders,Hyderabad,Telugu,D008,12:00-14:00,12,24,0.5,7,2956,No clear opportunity,30.3,CALL - SKU-level replenishment due
+R044,National Provisions,Indore,Hindi,D005,12:00-14:00,9,26,0.35,4,2808,No clear opportunity,29.1,CALL - SKU-level replenishment due
+R059,Sharma Agency,Patna,Hindi,D006,17:00-19:00,7,23,0.3,6,1948,No clear opportunity,28.6,CALL - SKU-level replenishment due
+R077,Krishna Agency,Kolkata,Bengali,D008,15:00-17:00,11,32,0.34,3,1872,No clear opportunity,27.7,CALL - SKU-level replenishment due
+R090,Sri Lakshmi Mart,Chennai,Tamil,D009,17:00-19:00,8,22,0.36,8,7040,No clear opportunity,27.2,CALL - SKU-level replenishment due
+R076,Anand Mart,Kochi,Malayalam,D008,10:00-12:00,10,33,0.3,5,6032,No clear opportunity,23.4,CALL - SKU-level replenishment due
+R001,Sharma Traders,Jaipur,Hindi,D001,15:00-17:00,9,28,0.32,7,3312,Saffola Gold replenishment,0.0,EXCLUDE - do-not-call
+R025,Ganesh Daily Needs,Ahmedabad,Gujarati,D003,12:00-14:00,11,25,0.44,6,3868,Saffola Oats cross-sell,0.0,EXCLUDE - do-not-call
+R082,Patel Super Store,Lucknow,Hindi,D009,17:00-19:00,11,16,0.69,7,5232,Livon / Set Wet personal care cross-sell,0.0,EXCLUDE - do-not-call
